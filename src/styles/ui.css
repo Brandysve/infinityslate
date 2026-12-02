@@ -34,6 +34,23 @@ button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
 .sep { flex: none; width: 1px; height: 24px; background: var(--line); }
 #clear-all.arm { background: var(--danger); color: #fff; }
 
+/* Menu d'export, au-dessus du bouton « Exporter » */
+#export-menu {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 170px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 6px 24px #0000001a;
+}
+#export-menu[hidden] { display: none; }
+#export-menu button { text-align: left; }
+#export-scope { margin: 2px 12px 4px; color: var(--mute); font-size: 13px; }
+
 #help {
   position: fixed;
   right: 16px;

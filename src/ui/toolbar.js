@@ -6,6 +6,7 @@ import { zoomAt, recenter } from '../board/view.js';
 import { removeBlock } from '../board/blocks.js';
 import { toggleHelp } from './help.js';
 import { toast } from './toast.js';
+import { initExportMenu } from './export-menu.js';
 
 const $ = id => document.getElementById(id);
 const ZOOM_STEP = 1.2;
@@ -55,4 +56,5 @@ export function initToolbar() {
   $('copy-latex').addEventListener('mousedown', e => e.preventDefault());
   $('copy-latex').addEventListener('click', copyLatex);
   initClearAll();
+  initExportMenu();
 }

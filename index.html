@@ -24,6 +24,8 @@
     <p>Glisse sur le fond pour sélectionner des blocs, Maj + clic pour en ajouter un.
        Suppr efface la sélection, Ctrl + Z la ramène. Glisse un bloc pour le déplacer.</p>
     <p>Molette ou espace + glisser pour te déplacer, Ctrl + molette pour zoomer.</p>
+    <p>Exporter enregistre ce qui est écrit en image JPG ou en PDF, à la taille du contenu
+       (seulement la sélection s'il y en a une).</p>
   </aside>
 
   <div id="bar" role="toolbar" aria-label="Outils">
@@ -35,7 +37,15 @@
     <button id="recenter">Recentrer</button>
     <span class="sep"></span>
     <button id="copy-latex">Copier en LaTeX</button>
+    <button id="export" aria-haspopup="menu" aria-expanded="false" aria-controls="export-menu">Exporter</button>
     <button id="clear-all">Tout effacer</button>
+  </div>
+
+  <!-- Menu d'export : hors de la barre, qui défile sur téléphone et le couperait -->
+  <div id="export-menu" role="menu" aria-labelledby="export" hidden>
+    <p id="export-scope"></p>
+    <button role="menuitem" data-format="jpg">Image JPG</button>
+    <button role="menuitem" data-format="pdf">PDF</button>
   </div>
 
   <div id="logo" aria-hidden="true"><span class="mark"></span><span>InfinitySlate</span></div>

@@ -26,6 +26,7 @@ src/
     parser.js              Saisie « à la calculatrice » → LaTeX (sans dépendance au navigateur)
     state.js               État partagé et éléments de la page
     storage.js             Enregistrement dans le navigateur (localStorage)
+    pdf.js                 Fabrique un PDF d'une page à partir d'une image JPEG (sans dépendance)
   render/
     math.js                Mise en forme KaTeX + cache
   board/
@@ -34,9 +35,11 @@ src/
     view.js                Déplacement et zoom du tableau
     pointer.js             Souris et doigt (clic, glisser, rectangle de sélection, molette)
     keyboard.js            Raccourcis hors édition (Suppr, Ctrl + Z, Ctrl + A, espace)
+    export.js              Export JPG / PDF : capture de la zone remplie, sans format de page
   ui/
     help.js                Panneau d'aide
     toolbar.js             Barre d'outils
+    export-menu.js         Bouton « Exporter » et son menu
     toast.js               Notifications
   data/
     cheatsheet.js          Raccourcis affichés dans l'aide
@@ -49,6 +52,7 @@ src/
     logo-mark.svg          Symbole ∞ du logo
 tests/
   parser.test.js           Tests du parseur (node --test)
+  pdf.test.js              Tests du PDF d'export
 ```
 
 ## Ajouter un raccourci de saisie
