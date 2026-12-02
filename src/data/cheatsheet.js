@@ -16,6 +16,7 @@ export const CHEATSHEET = [
   ['<=  >=  <>', '\\leq\\ \\geq\\ \\neq'],
   ['=>  <=>', '\\Rightarrow\\ \\Leftrightarrow'],
   ['~=', '\\approx'],
+  ['17 -= 2 mod 5', '17\\equiv 2\\ \\text{mod}\\ 5'],
   ['Delta  pi  alpha', '\\Delta\\ \\pi\\ \\alpha'],
   ['|x-1|', '\\left|x-1\\right|'],
   ['"donc"', '\\text{donc}'],

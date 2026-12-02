@@ -49,8 +49,15 @@ test('AZERTY : touche morte ^ suivie d’une voyelle', () => {
   assert.equal(latex('aê'), latex('a^e'));
 });
 
+test('congruence : -= donne ≡, mais =- reste « égal moins »', () => {
+  assert.match(latex('17 -= 2 mod 5'), /^17 \\equiv 2 \\text\{ mod \} 5$/);
+  assert.equal(latex('a ≡ b'), latex('a -= b'));
+  assert.match(latex('x=-3'), /^x = - 3$/);
+  assert.doesNotMatch(latex('x=-3'), /equiv/);
+});
+
 test('toutes les saisies partielles se mettent en forme sans erreur', () => {
-  const inputs = ['a^', 'a/', '/', '^2', 'V(', 'V^', 'E(k', 'E(k0;', '(3  ', '"texte', 'a) b] }', '\\ # ~', '|x - 1| / 2'];
+  const inputs = ['17 -= 2 mod 5', 'a^','a/', '/', '^2', 'V(', 'V^', 'E(k', 'E(k0;', '(3  ', '"texte', 'a) b] }', '\\ # ~', '|x - 1| / 2'];
   for (const s of inputs) {
     for (let c = 0; c <= s.length; c++) {
       for (const l of toLatexLines(s, c)) assert.doesNotThrow(() => renders(l), `${s} @${c}`);
