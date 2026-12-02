@@ -1,0 +1,26 @@
+/* Couleurs et réglages globaux. Les thèmes clair et sombre suivent le système. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0d1416);
+  --ink: light-dark(#14161a, #e6ecee);
+  --mute: light-dark(#5d6670, #93a1aa);
+  --dot: light-dark(#d5dae0, #24323c);
+  --acc: light-dark(#0b5d63, #5cc6c9);
+  --panel: light-dark(#ffffff, #14202a);
+  --line: light-dark(#e3e7eb, #2a3a45);
+  --sel: light-dark(#0b5d6310, #5cc6c914);
+  --danger: #b3261e;
+  --grid: 24px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 Inter, system-ui, sans-serif;
+  overflow: hidden;
+}

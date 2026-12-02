@@ -1,0 +1,104 @@
+/* Barre d'outils, panneau d'aide, notification et logo */
+button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button:hover { background: var(--sel); }
+button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+
+#bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 24px);
+  padding: 5px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 6px 24px #0000001a;
+}
+#zoom-level { min-width: 58px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.sep { flex: none; width: 1px; height: 24px; background: var(--line); }
+#clear-all.arm { background: var(--danger); color: #fff; }
+
+#help {
+  position: fixed;
+  right: 16px;
+  top: 12px;
+  width: 300px;
+  max-height: calc(100vh - 100px);
+  overflow: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 6px 24px #0000001a;
+}
+#help[hidden] { display: none; }
+#help h2 { margin: 0 0 8px; font-size: 15px; }
+#help table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+#help td { padding: 4px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+#help td:first-child {
+  padding-right: 10px;
+  color: var(--acc);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  white-space: nowrap;
+}
+#help td:last-child { font-size: 16px; }
+#help p { margin: 10px 0 0; color: var(--mute); font-size: 13px; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+#toast.show { opacity: 1; }
+
+/* Logo très discret en bas à droite ; le symbole prend la couleur du texte grâce au masque */
+#logo {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  opacity: 0.16;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  user-select: none;
+}
+#logo .mark {
+  width: 34px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: url('../assets/logo-mark.svg') center / contain no-repeat;
+  mask: url('../assets/logo-mark.svg') center / contain no-repeat;
+}
+
+@media (max-width: 900px) { #logo { bottom: 74px; } }
+@media (max-width: 600px) { #help { left: 12px; right: 12px; top: 12px; width: auto; } }

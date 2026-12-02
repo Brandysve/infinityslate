@@ -1,0 +1,19 @@
+{
+  "name": "infinityslate",
+  "version": "1.0.0",
+  "description": "Tableau infini pour taper et résoudre des exercices de maths, avec mise en forme en direct.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "katex": "^0.16.22"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

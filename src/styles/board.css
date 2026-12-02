@@ -1,0 +1,61 @@
+/* Le tableau infini, les blocs de formules, le curseur et la sélection */
+#board {
+  position: fixed;
+  inset: 0;
+  cursor: text;
+  touch-action: none;
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
+  background-size: var(--grid) var(--grid);
+}
+#board.pan { cursor: grabbing; }
+#board.grab { cursor: grab; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+.blk {
+  position: absolute;
+  padding: 4px 10px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  font-size: 24px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.blk:hover { border-color: var(--line); }
+.blk.on { border: 1.5px dashed var(--acc); background: var(--sel); cursor: text; }
+.blk.sel { border: 1.5px solid var(--acc); background: var(--sel); }
+.blk.drag { cursor: grabbing; opacity: 0.85; }
+
+.ln { min-height: 1.7em; padding: 3px 0; display: flex; align-items: center; }
+.katex { font-size: 1em; }
+
+/* Curseur clignotant et cases vides, insérés dans les formules par le parseur */
+.mc { color: var(--acc); margin: 0 -0.13em; animation: blink 1.05s steps(1) infinite; }
+.ph { color: var(--mute); opacity: 0.55; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mc { animation: none; } }
+
+/* Rectangle de sélection */
+#marq {
+  position: fixed;
+  display: none;
+  border: 1px solid var(--acc);
+  border-radius: 4px;
+  background: var(--sel);
+  pointer-events: none;
+}
+
+/* Zone de saisie invisible qui reçoit le clavier */
+#ta {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px;
+  resize: none;
+  pointer-events: none;
+  caret-color: transparent;
+}

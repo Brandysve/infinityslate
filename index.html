@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="InfinitySlate : un tableau infini pour taper et résoudre des exercices de maths, avec mise en forme en direct.">
+  <title>InfinitySlate</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Le tableau infini : #world est déplacé et zoomé, les blocs de formules y vivent -->
+  <div id="board"><div id="world"></div></div>
+
+  <aside id="help" aria-label="Aide">
+    <h2>Comment taper</h2>
+    <table id="cheat"></table>
+    <p><b>Un espace fait sortir de l'exposant</b> (un exposant chiffré s'arrête tout seul, sauf si tu tapes /).
+       <b>Pour sortir d'une parenthèse ou d'une racine : ), → ou Tab</b> (la « ) » s'ajoute toute seule).</p>
+    <p>Clique n'importe où et tape ; clique dans une formule pour placer le curseur à cet endroit.
+       Entrée passe à la ligne, Échap termine et sélectionne le bloc.</p>
+    <p>Glisse sur le fond pour sélectionner des blocs, Maj + clic pour en ajouter un.
+       Suppr efface la sélection, Ctrl + Z la ramène. Glisse un bloc pour le déplacer.</p>
+    <p>Molette ou espace + glisser pour te déplacer, Ctrl + molette pour zoomer.</p>
+  </aside>
+
+  <div id="bar" role="toolbar" aria-label="Outils">
+    <button id="help-toggle" aria-pressed="true">Aide</button>
+    <span class="sep"></span>
+    <button id="zoom-out" aria-label="Dézoomer">−</button>
+    <button id="zoom-level" title="Revenir à 100 %">100 %</button>
+    <button id="zoom-in" aria-label="Zoomer">+</button>
+    <button id="recenter">Recentrer</button>
+    <span class="sep"></span>
+    <button id="copy-latex">Copier en LaTeX</button>
+    <button id="clear-all">Tout effacer</button>
+  </div>
+
+  <div id="logo" aria-hidden="true"><span class="mark"></span><span>InfinitySlate</span></div>
+  <div id="toast" role="status"></div>
+
+  <!-- Zone de saisie invisible : elle reçoit le clavier (AZERTY, touches mortes, copier-coller, annuler) -->
+  <textarea id="ta" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+            aria-label="Saisie mathématique"></textarea>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

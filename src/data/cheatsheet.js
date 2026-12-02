@@ -1,0 +1,23 @@
+// Raccourcis affichés dans le panneau d'aide : [ce qu'on tape, rendu en LaTeX].
+export const CHEATSHEET = [
+  ['(a+b)/c', '\\frac{a+b}{c}'],
+  ['x^2  ou  x²', 'x^2'],
+  ['a^n-k * b', 'a^{n-k}\\cdot b'],
+  ['x^1/2', 'x^{\\frac{1}{2}}'],
+  ['x^2 /3', '\\frac{x^2}{3}'],
+  ['x_1', 'x_1'],
+  ['V(5)', '\\sqrt{5}'],
+  ['V^3(27)', '\\sqrt[3]{27}'],
+  ['5!', '5!'],
+  ['(2␣␣3)', '\\binom{3}{2} \\text{ (2 parmi 3)}'],
+  ['E(k0;n)', '\\sum_{k=0}^{n}'],
+  ['+-', '\\pm'],
+  ['*', '\\cdot'],
+  ['<=  >=  <>', '\\leq\\ \\geq\\ \\neq'],
+  ['=>  <=>', '\\Rightarrow\\ \\Leftrightarrow'],
+  ['~=', '\\approx'],
+  ['Delta  pi  alpha', '\\Delta\\ \\pi\\ \\alpha'],
+  ['|x-1|', '\\left|x-1\\right|'],
+  ['"donc"', '\\text{donc}'],
+  ['{2x+1}/3', '\\frac{2x+1}{3}'],
+];
